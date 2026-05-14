@@ -1,0 +1,463 @@
+-- =========================================
+-- CREATE DATABASE
+-- =========================================
+CREATE DATABASE bank_db;
+
+USE bank_db;
+
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- =========================================
+-- DROP TABLES
+-- =========================================
+
+
+DROP TABLE IF EXISTS EmployeeLeaveRequests;
+DROP TABLE IF EXISTS EmployeeTasks;
+DROP TABLE IF EXISTS EmployeeAttendance;
+
+
+DROP TABLE IF EXISTS CustomerRecords;
+DROP TABLE IF EXISTS TransactionHistory;
+DROP TABLE IF EXISTS Reports;
+DROP TABLE IF EXISTS SecurityAlert;
+DROP TABLE IF EXISTS AccountTransaction;
+DROP TABLE IF EXISTS PasswordReset;
+DROP TABLE IF EXISTS Card;
+DROP TABLE IF EXISTS Account;
+
+DROP TABLE IF EXISTS Manager;
+DROP TABLE IF EXISTS Employee;
+DROP TABLE IF EXISTS User;
+
+DROP TABLE IF EXISTS Branch;
+DROP TABLE IF EXISTS Person;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- =========================================
+-- PERSON TABLE
+-- =========================================
+CREATE TABLE Person (
+
+    person_id INT PRIMARY KEY,
+
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+
+    email VARCHAR(100) UNIQUE NOT NULL,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(100) NOT NULL,
+
+    city VARCHAR(50),
+    street VARCHAR(50),
+    building_number VARCHAR(20)
+
+);
+
+-- =========================================
+-- USER TABLE
+-- =========================================
+CREATE TABLE User (
+
+    user_id INT PRIMARY KEY,
+
+    registration_date DATE NOT NULL,
+
+    account_status VARCHAR(20)
+    CHECK (account_status IN ('active','blocked','closed')),
+
+    total_balance DECIMAL(10,2) DEFAULT 0,
+
+    person_id INT UNIQUE NOT NULL,
+
+    FOREIGN KEY (person_id)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- EMPLOYEE TABLE
+-- =========================================
+CREATE TABLE Employee (
+
+    employee_id INT PRIMARY KEY,
+
+    hire_date DATE NOT NULL,
+
+    work_shift VARCHAR(20),
+    position VARCHAR(50),
+    department VARCHAR(50),
+
+    salary DECIMAL(10,2),
+
+    person_id INT UNIQUE NOT NULL,
+
+    FOREIGN KEY (person_id)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- MANAGER TABLE
+-- =========================================
+CREATE TABLE Manager (
+
+    manager_id INT PRIMARY KEY,
+
+    hire_date DATE NOT NULL,
+
+    management_level VARCHAR(50),
+    bonus DECIMAL(10,2),
+    permission_level VARCHAR(50),
+
+    person_id INT UNIQUE NOT NULL,
+
+    FOREIGN KEY (person_id)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- BRANCH TABLE
+-- =========================================
+CREATE TABLE Branch (
+
+    branch_id INT PRIMARY KEY,
+
+    city VARCHAR(50),
+    street VARCHAR(50),
+    building_number VARCHAR(20),
+
+    phone_number VARCHAR(20),
+
+    open_time TIME,
+    close_time TIME
+
+);
+
+-- =========================================
+-- ACCOUNT TABLE
+-- =========================================
+CREATE TABLE Account (
+
+    account_id INT PRIMARY KEY,
+
+    account_number VARCHAR(50) UNIQUE NOT NULL,
+
+    balance DECIMAL(10,2) DEFAULT 0,
+
+    account_type VARCHAR(20),
+
+    open_date DATE,
+
+    status VARCHAR(20)
+    CHECK (status IN ('active','frozen','closed')),
+
+    currency VARCHAR(10),
+
+    iban VARCHAR(50) UNIQUE,
+
+    user_id INT,
+
+    FOREIGN KEY (user_id)
+    REFERENCES User(user_id)
+
+);
+
+-- =========================================
+-- CARD TABLE
+-- =========================================
+CREATE TABLE Card (
+
+    card_id INT PRIMARY KEY,
+
+    card_number VARCHAR(50) UNIQUE,
+
+    card_type VARCHAR(20),
+
+    issue_date DATE,
+    expiry_date DATE,
+
+    cvv VARCHAR(10),
+
+    status VARCHAR(20)
+    CHECK (status IN ('active','blocked','expired')),
+
+    daily_limit DECIMAL(10,2),
+
+    card_name VARCHAR(50),
+
+    account_id INT,
+
+    FOREIGN KEY (account_id)
+    REFERENCES Account(account_id)
+
+);
+
+-- =========================================
+-- PASSWORD RESET TABLE
+-- =========================================
+CREATE TABLE PasswordReset (
+
+    reset_id INT PRIMARY KEY,
+
+    request_date DATE NOT NULL,
+    request_time TIME NOT NULL,
+
+    verification_code VARCHAR(20) NOT NULL,
+
+    expiry_time TIME NOT NULL,
+
+    status VARCHAR(20)
+    CHECK (status IN ('pending','completed','expired')),
+
+    method VARCHAR(20),
+
+    person_id INT NOT NULL,
+
+    FOREIGN KEY (person_id)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- ACCOUNT TRANSACTION TABLE
+-- =========================================
+CREATE TABLE AccountTransaction (
+
+    transaction_id INT PRIMARY KEY,
+
+    amount DECIMAL(10,2) NOT NULL,
+
+    transaction_type VARCHAR(20),
+
+    transaction_date DATE,
+    transaction_time TIME,
+
+    status VARCHAR(20),
+
+    account_id INT NOT NULL,
+
+    balance_after DECIMAL(10,2),
+
+    description VARCHAR(200),
+
+    reference_number VARCHAR(50) UNIQUE,
+
+    FOREIGN KEY (account_id)
+    REFERENCES Account(account_id)
+
+);
+
+-- =========================================
+-- SECURITY ALERT TABLE
+-- =========================================
+CREATE TABLE SecurityAlert (
+
+    alert_id INT PRIMARY KEY,
+
+    alert_type VARCHAR(50),
+
+    alert_date DATE,
+    alert_time TIME,
+
+    severity VARCHAR(20),
+    status VARCHAR(20),
+
+    description VARCHAR(200),
+
+    person_id INT,
+    account_id INT,
+
+    FOREIGN KEY (person_id)
+    REFERENCES Person(person_id),
+
+    FOREIGN KEY (account_id)
+    REFERENCES Account(account_id)
+
+);
+
+-- =========================================
+-- REPORTS TABLE
+-- =========================================
+CREATE TABLE Reports (
+
+    report_id INT PRIMARY KEY,
+
+    report_type VARCHAR(50),
+
+    generated_date DATE,
+    generated_time TIME,
+
+    generated_by INT,
+
+    report_data TEXT,
+
+    description VARCHAR(200),
+
+    FOREIGN KEY (generated_by)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- TRANSACTION HISTORY TABLE
+-- =========================================
+CREATE TABLE TransactionHistory (
+
+    history_id INT PRIMARY KEY,
+
+    generated_date DATE,
+
+    period VARCHAR(50),
+
+    total_transactions INT,
+
+    total_amount DECIMAL(12,2),
+
+    account_id INT,
+
+    FOREIGN KEY (account_id)
+    REFERENCES Account(account_id)
+
+);
+
+-- =========================================
+-- CUSTOMER RECORDS TABLE
+-- =========================================
+CREATE TABLE CustomerRecords (
+
+    record_id INT PRIMARY KEY,
+
+    access_date DATE,
+    access_time TIME,
+
+    action_type VARCHAR(50),
+
+    notes VARCHAR(200),
+
+    employee_id INT,
+    user_id INT,
+
+    FOREIGN KEY (employee_id)
+    REFERENCES Person(person_id),
+
+    FOREIGN KEY (user_id)
+    REFERENCES User(user_id)
+
+);
+
+-- =========================================
+-- EMPLOYEE PROFILE TABLE
+-- =========================================
+CREATE TABLE EmployeeProfile (
+
+    profile_id INT PRIMARY KEY,
+
+    employee_id INT,
+
+    phone VARCHAR(20),
+    address VARCHAR(100),
+
+    birth_date DATE,
+
+    gender VARCHAR(20),
+
+    emergency_contact VARCHAR(50),
+
+    profile_image VARCHAR(200),
+
+    status VARCHAR(20),
+
+    FOREIGN KEY (employee_id)
+    REFERENCES Employee(employee_id)
+
+);
+
+-- =========================================
+-- EMPLOYEE ATTENDANCE TABLE
+-- =========================================
+CREATE TABLE EmployeeAttendance (
+
+    attendance_id INT PRIMARY KEY,
+
+    employee_id INT,
+
+    attendance_date DATE,
+
+    check_in TIME,
+    check_out TIME,
+
+    work_hours DOUBLE,
+
+    attendance_status VARCHAR(20),
+
+    notes VARCHAR(200),
+
+    FOREIGN KEY (employee_id)
+    REFERENCES Employee(employee_id)
+
+);
+
+-- =========================================
+-- EMPLOYEE TASKS TABLE
+-- =========================================
+CREATE TABLE EmployeeTasks (
+
+    task_id INT PRIMARY KEY,
+
+    employee_id INT,
+
+    task_title VARCHAR(100),
+
+    task_description VARCHAR(300),
+
+    assigned_date DATE,
+    due_date DATE,
+
+    priority_level VARCHAR(20),
+
+    task_status VARCHAR(20),
+
+    assigned_by INT,
+
+    FOREIGN KEY (employee_id)
+    REFERENCES Employee(employee_id),
+
+    FOREIGN KEY (assigned_by)
+    REFERENCES Person(person_id)
+
+);
+
+-- =========================================
+-- EMPLOYEE LEAVE REQUESTS TABLE
+-- =========================================
+CREATE TABLE EmployeeLeaveRequests (
+
+    leave_id INT PRIMARY KEY,
+
+    employee_id INT,
+
+    leave_type VARCHAR(50),
+
+    start_date DATE,
+    end_date DATE,
+
+    total_days INT,
+
+    reason VARCHAR(300),
+
+    approval_status VARCHAR(20),
+
+    approved_by INT,
+
+    FOREIGN KEY (employee_id)
+    REFERENCES Employee(employee_id),
+
+    FOREIGN KEY (approved_by)
+    REFERENCES Person(person_id)
+
+);
+
+

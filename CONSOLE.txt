@@ -1,0 +1,175 @@
+DELETE FROM TransactionMonitoring;
+DELETE FROM SecurityAlert;
+DELETE FROM Reports;
+DELETE FROM CustomerOverview;
+DELETE FROM EmployeeTasks;
+DELETE FROM EmployeeAttendance;
+DELETE FROM EmployeeLeaveRequests;
+DELETE FROM BranchEmployees;
+DELETE FROM PasswordReset;
+DELETE FROM TransactionHistory;
+DELETE FROM AccountTransaction;
+DELETE FROM Card;
+DELETE FROM Account;
+DELETE FROM CustomerRecords;
+DELETE FROM Manager;
+DELETE FROM Employee;
+DELETE FROM User;
+DELETE FROM Branch;
+DELETE FROM Person;
+
+
+USE bank_db;
+
+-- =========================================
+-- PERSON
+-- =========================================
+INSERT INTO Person VALUES
+(1,'Amal','Ghanem','amal@gmail.com','amal123','1234','Nablus','Main Street','12'),
+(2,'Ahmad','Saleh','ahmad@gmail.com','ahmad22','1234','Ramallah','Al-Quds','5'),
+(3,'Lina','Khaled','lina@gmail.com','lina77','1234','Jenin','Freedom St','9'),
+(4,'Omar','Ali','omar@gmail.com','omar11','1234','Tulkarm','Palestine St','20'),
+(5,'Sara','Yousef','sara@gmail.com','sara88','1234','Hebron','Al Ain','14');
+
+-- =========================================
+-- USER
+-- =========================================
+INSERT INTO User VALUES
+(101,'2026-01-10','active',5000,1),
+(102,'2026-02-15','active',3500,2);
+
+-- =========================================
+-- EMPLOYEE
+-- =========================================
+INSERT INTO Employee VALUES
+(201,'2025-06-01','Morning','Cashier','Finance',3000,3),
+(202,'2025-07-10','Evening','Customer Service','Support',3200,4);
+
+-- =========================================
+-- MANAGER
+-- =========================================
+INSERT INTO Manager VALUES
+(301,'2024-03-01','Senior',1500,'Full Access',5);
+
+-- =========================================
+-- BRANCH
+-- =========================================
+INSERT INTO Branch
+(
+    branch_id,
+    city,
+    street,
+    building_number,
+    phone_number,
+    open_time,
+    close_time
+)
+
+VALUES
+
+(1,'Nablus','Main Street',10,'0599000001','08:00:00','04:00:00'),
+
+(2,'Jenin','Freedom Street',15,'0599000002','08:00:00','04:00:00'),
+
+(3,'Ramallah','Al-Manara Street',20,'0599000003','08:00:00','04:00:00'),
+
+(4,'Tulkarm','City Center',12,'0599000004','08:00:00','04:00:00'),
+
+(5,'Hebron','University Street',18,'0599000005','08:00:00','04:00:00'),
+
+(6,'Bethlehem','Manger Street',9,'0599000006','08:00:00','04:00:00'),
+
+(7,'Qalqilya','Market Street',7,'0599000007','08:00:00','04:00:00'),
+
+(8,'Jericho','Palm Street',14,'0599000008','08:00:00','04:00:00'),
+
+(9,'Salfit','Downtown Street',11,'0599000009','08:00:00','04:00:00'),
+
+(10,'Tubas','Hospital Street',16,'0599000010','08:00:00','04:00:00');
+
+
+-- =========================================
+-- ACCOUNT
+-- =========================================
+INSERT INTO Account VALUES
+(1001,'ACC1001',5000,'Saving','2026-01-15','active','USD','PS123456789',101),
+(1002,'ACC1002',3500,'Current','2026-02-20','active','JOD','PS987654321',102);
+
+-- =========================================
+-- CARD
+-- =========================================
+INSERT INTO Card VALUES
+(1,'4111111111111111','Visa','2026-01-20','2029-01-20','123','active',2000,'Amal Card',1001),
+(2,'4222222222222222','MasterCard','2026-02-25','2029-02-25','456','active',1500,'Ahmad Card',1002);
+
+-- =========================================
+-- PASSWORD RESET
+-- =========================================
+INSERT INTO PasswordReset VALUES
+(1,'2026-05-01','10:00:00','4455','10:15:00','pending','email',1),
+(2,'2026-05-02','11:00:00','7788','11:15:00','completed','sms',2);
+
+-- =========================================
+-- ACCOUNT TRANSACTION
+-- =========================================
+INSERT INTO AccountTransaction VALUES
+(1,200,'Deposit','2026-05-01','09:00:00','completed',1001,5200,'Cash Deposit','REF1001'),
+(2,100,'Withdraw','2026-05-02','12:00:00','completed',1002,3400,'ATM Withdraw','REF1002');
+
+-- =========================================
+-- SECURITY ALERT
+-- =========================================
+INSERT INTO SecurityAlert VALUES
+(1,'Login Attempt','2026-05-03','08:30:00','High','Open','Suspicious login detected',1,1001),
+(2,'Card Blocked','2026-05-04','02:00:00','Medium','Closed','Multiple failed PIN attempts',2,1002);
+
+-- =========================================
+-- REPORTS
+-- =========================================
+INSERT INTO Reports VALUES
+(1,'Monthly Report','2026-05-05','01:00:00',5,'Report Data Example','Monthly financial report'),
+(2,'Security Report','2026-05-06','02:30:00',5,'Security Data','Security activities report');
+
+-- =========================================
+-- TRANSACTION HISTORY
+-- =========================================
+INSERT INTO TransactionHistory VALUES
+(1,'2026-05-01','Monthly',25,5000,1001),
+(2,'2026-05-01','Weekly',10,1200,1002);
+
+-- =========================================
+-- CUSTOMER RECORDS
+-- =========================================
+INSERT INTO CustomerRecords VALUES
+(1,'2026-05-07','10:00:00','Update Account','Updated customer address',3,101),
+(2,'2026-05-07','11:00:00','View Account','Viewed transaction history',4,102);
+
+-- =========================================
+-- EMPLOYEE PROFILE
+-- =========================================
+INSERT INTO EmployeeProfile VALUES
+(1,201,'0599333444','Nablus','1998-04-10','Female','0599001122','img1.png','Active'),
+(2,202,'0599555666','Tulkarm','1995-09-15','Male','0599887766','img2.png','Active');
+
+-- =========================================
+-- EMPLOYEE ATTENDANCE
+-- =========================================
+INSERT INTO EmployeeAttendance VALUES
+(1,201,'2026-05-10','08:00:00','04:00:00',8,'Present','On time'),
+(2,202,'2026-05-10','09:00:00','05:00:00',8,'Present','Normal shift');
+
+-- =========================================
+-- EMPLOYEE TASKS
+-- =========================================
+INSERT INTO EmployeeTasks VALUES
+(1,201,'Open Accounts','Assist customers in opening accounts','2026-05-01','2026-05-05','High','Completed',5),
+(2,202,'Customer Calls','Answer support calls','2026-05-02','2026-05-06','Medium','Pending',5);
+
+-- =========================================
+-- EMPLOYEE LEAVE REQUESTS
+-- =========================================
+INSERT INTO EmployeeLeaveRequests VALUES
+(1,201,'Vacation','2026-06-01','2026-06-05',5,'Family trip','Approved',5),
+(2,202,'Sick Leave','2026-06-10','2026-06-12',3,'Medical condition','Pending',5);-- =========================================
+-- BRANCH
+-- =========================================
