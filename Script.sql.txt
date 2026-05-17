@@ -38,426 +38,339 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- =========================================
 -- PERSON TABLE
 -- =========================================
-CREATE TABLE Person (
+-- bank_db.person definition
 
-    person_id INT PRIMARY KEY,
-
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
-
-    email VARCHAR(100) UNIQUE NOT NULL,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    password VARCHAR(100) NOT NULL,
-
-    city VARCHAR(50),
-    street VARCHAR(50),
-    building_number VARCHAR(20)
-
-);
+CREATE TABLE `person` (
+  `person_id` int NOT NULL,
+  `first_name` varchar(50) NOT NULL,
+  `last_name` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(100) NOT NULL,
+  `city` varchar(50) DEFAULT NULL,
+  `street` varchar(50) DEFAULT NULL,
+  `building_number` varchar(20) DEFAULT NULL,
+  `role` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`person_id`),
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================
 -- USER TABLE
 -- =========================================
-CREATE TABLE User (
+-- bank_db.`user` definition
 
-    user_id INT PRIMARY KEY,
-
-    registration_date DATE NOT NULL,
-
-    account_status VARCHAR(20)
-    CHECK (account_status IN ('active','blocked','closed')),
-
-    total_balance DECIMAL(10,2) DEFAULT 0,
-
-    person_id INT UNIQUE NOT NULL,
-
-    FOREIGN KEY (person_id)
-    REFERENCES Person(person_id)
-
-);
+CREATE TABLE `user` (
+  `user_id` int NOT NULL,
+  `registration_date` date NOT NULL,
+  `account_status` varchar(20) DEFAULT NULL,
+  `total_balance` decimal(10,2) DEFAULT '0.00',
+  `person_id` int NOT NULL,
+  PRIMARY KEY (`user_id`),
+  UNIQUE KEY `person_id` (`person_id`),
+  CONSTRAINT `user_ibfk_1` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`),
+  CONSTRAINT `user_chk_1` CHECK ((`account_status` in (_utf8mb4'active',_utf8mb4'blocked',_utf8mb4'closed')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================
 -- EMPLOYEE TABLE
 -- =========================================
-CREATE TABLE Employee (
+-- bank_db.employee definition
 
-    employee_id INT PRIMARY KEY,
-
-    hire_date DATE NOT NULL,
-
-    work_shift VARCHAR(20),
-    position VARCHAR(50),
-    department VARCHAR(50),
-
-    salary DECIMAL(10,2),
-
-    person_id INT UNIQUE NOT NULL,
-
-    FOREIGN KEY (person_id)
-    REFERENCES Person(person_id)
-
-);
+CREATE TABLE `employee` (
+  `employee_id` int NOT NULL,
+  `hire_date` date NOT NULL,
+  `work_shift` varchar(20) DEFAULT NULL,
+  `position` varchar(50) DEFAULT NULL,
+  `department` varchar(50) DEFAULT NULL,
+  `salary` decimal(10,2) DEFAULT NULL,
+  `person_id` int NOT NULL,
+  PRIMARY KEY (`employee_id`),
+  UNIQUE KEY `person_id` (`person_id`),
+  CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================
 -- MANAGER TABLE
--- =========================================
-CREATE TABLE Manager (
+-- bank_db.manager definition
 
-    manager_id INT PRIMARY KEY,
-
-    hire_date DATE NOT NULL,
-
-    management_level VARCHAR(50),
-    bonus DECIMAL(10,2),
-    permission_level VARCHAR(50),
-
-    person_id INT UNIQUE NOT NULL,
-
-    FOREIGN KEY (person_id)
-    REFERENCES Person(person_id)
-
-);
+CREATE TABLE `manager` (
+  `manager_id` int NOT NULL,
+  `hire_date` date NOT NULL,
+  `management_level` varchar(50) DEFAULT NULL,
+  `bonus` decimal(10,2) DEFAULT NULL,
+  `permission_level` varchar(50) DEFAULT NULL,
+  `person_id` int NOT NULL,
+  PRIMARY KEY (`manager_id`),
+  UNIQUE KEY `person_id` (`person_id`),
+  CONSTRAINT `manager_ibfk_1` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================
 -- BRANCH TABLE
 -- =========================================
-CREATE TABLE Branch (
+-- bank_db.branch definition
 
-    branch_id INT PRIMARY KEY,
-
-    city VARCHAR(50),
-    street VARCHAR(50),
-    building_number VARCHAR(20),
-
-    phone_number VARCHAR(20),
-
-    open_time TIME,
-    close_time TIME
-
-);
+CREATE TABLE `branch` (
+  `branch_id` int NOT NULL,
+  `city` varchar(50) DEFAULT NULL,
+  `street` varchar(50) DEFAULT NULL,
+  `building_number` varchar(20) DEFAULT NULL,
+  `phone_number` varchar(20) DEFAULT NULL,
+  `open_time` time DEFAULT NULL,
+  `close_time` time DEFAULT NULL,
+  PRIMARY KEY (`branch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================
 -- ACCOUNT TABLE
 -- =========================================
-CREATE TABLE Account (
+-- bank_db.account definition
 
-    account_id INT PRIMARY KEY,
-
-    account_number VARCHAR(50) UNIQUE NOT NULL,
-
-    balance DECIMAL(10,2) DEFAULT 0,
-
-    account_type VARCHAR(20),
-
-    open_date DATE,
-
-    status VARCHAR(20)
-    CHECK (status IN ('active','frozen','closed')),
-
-    currency VARCHAR(10),
-
-    iban VARCHAR(50) UNIQUE,
-
-    user_id INT,
-
-    FOREIGN KEY (user_id)
-    REFERENCES User(user_id)
-
-);
-
+CREATE TABLE `account` (
+  `account_id` int NOT NULL,
+  `account_number` varchar(50) NOT NULL,
+  `balance` decimal(10,2) DEFAULT '0.00',
+  `account_type` varchar(20) DEFAULT NULL,
+  `open_date` date DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `currency` varchar(10) DEFAULT NULL,
+  `iban` varchar(50) DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
+  PRIMARY KEY (`account_id`),
+  UNIQUE KEY `account_number` (`account_number`),
+  UNIQUE KEY `iban` (`iban`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `account_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `user` (`user_id`),
+  CONSTRAINT `account_chk_1` CHECK ((`status` in (_utf8mb4'active',_utf8mb4'frozen',_utf8mb4'closed')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 -- =========================================
 -- CARD TABLE
 -- =========================================
-CREATE TABLE Card (
+-- bank_db.card definition
 
-    card_id INT PRIMARY KEY,
-
-    card_number VARCHAR(50) UNIQUE,
-
-    card_type VARCHAR(20),
-
-    issue_date DATE,
-    expiry_date DATE,
-
-    cvv VARCHAR(10),
-
-    status VARCHAR(20)
-    CHECK (status IN ('active','blocked','expired')),
-
-    daily_limit DECIMAL(10,2),
-
-    card_name VARCHAR(50),
-
-    account_id INT,
-
-    FOREIGN KEY (account_id)
-    REFERENCES Account(account_id)
-
-);
-
+CREATE TABLE `card` (
+  `card_id` int NOT NULL,
+  `card_number` varchar(50) DEFAULT NULL,
+  `card_type` varchar(20) DEFAULT NULL,
+  `issue_date` date DEFAULT NULL,
+  `expiry_date` date DEFAULT NULL,
+  `cvv` varchar(10) DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `daily_limit` decimal(10,2) DEFAULT NULL,
+  `card_name` varchar(50) DEFAULT NULL,
+  `account_id` int DEFAULT NULL,
+  PRIMARY KEY (`card_id`),
+  UNIQUE KEY `card_number` (`card_number`),
+  KEY `account_id` (`account_id`),
+  CONSTRAINT `card_ibfk_1` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`),
+  CONSTRAINT `card_chk_1` CHECK ((`status` in (_utf8mb4'active',_utf8mb4'blocked',_utf8mb4'expired')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 -- =========================================
 -- PASSWORD RESET TABLE
 -- =========================================
-CREATE TABLE PasswordReset (
+-- bank_db.passwordreset definition
 
-    reset_id INT PRIMARY KEY,
-
-    request_date DATE NOT NULL,
-    request_time TIME NOT NULL,
-
-    verification_code VARCHAR(20) NOT NULL,
-
-    expiry_time TIME NOT NULL,
-
-    status VARCHAR(20)
-    CHECK (status IN ('pending','completed','expired')),
-
-    method VARCHAR(20),
-
-    person_id INT NOT NULL,
-
-    FOREIGN KEY (person_id)
-    REFERENCES Person(person_id)
-
-);
-
+CREATE TABLE `passwordreset` (
+  `reset_id` int NOT NULL,
+  `request_date` date NOT NULL,
+  `request_time` time NOT NULL,
+  `verification_code` varchar(20) NOT NULL,
+  `expiry_time` time NOT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `method` varchar(20) DEFAULT NULL,
+  `person_id` int NOT NULL,
+  PRIMARY KEY (`reset_id`),
+  KEY `person_id` (`person_id`),
+  CONSTRAINT `passwordreset_ibfk_1` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`),
+  CONSTRAINT `passwordreset_chk_1` CHECK ((`status` in (_utf8mb4'pending',_utf8mb4'completed',_utf8mb4'expired')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 -- =========================================
 -- ACCOUNT TRANSACTION TABLE
 -- =========================================
-CREATE TABLE AccountTransaction (
+-- bank_db.accounttransaction definition
+
+CREATE TABLE `accounttransaction` (
+  `transaction_id` int NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `transaction_type` varchar(20) DEFAULT NULL,
+  `transaction_date` date DEFAULT NULL,
+  `transaction_time` time DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `account_id` int NOT NULL,
+  `balance_after` decimal(10,2) DEFAULT NULL,
+  `description` varchar(200) DEFAULT NULL,
+  `reference_number` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`transaction_id`),
+  UNIQUE KEY `reference_number` (`reference_number`),
+  KEY `account_id` (`account_id`),
+  CONSTRAINT `accounttransaction_ibfk_1` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.transactionhistory definition
+
+CREATE TABLE `transactionhistory` (
+  `history_id` int NOT NULL,
+  `generated_date` date DEFAULT NULL,
+  `period` varchar(50) DEFAULT NULL,
+  `total_transactions` int DEFAULT NULL,
+  `total_amount` decimal(12,2) DEFAULT NULL,
+  `account_id` int DEFAULT NULL,
+  PRIMARY KEY (`history_id`),
+  KEY `account_id` (`account_id`),
+  CONSTRAINT `transactionhistory_ibfk_1` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.customeroverview definition
+
+CREATE TABLE `customeroverview` (
+  `overview_id` int NOT NULL,
+  `generated_date` date DEFAULT NULL,
+  `generated_time` time DEFAULT NULL,
+  `total_customers` int DEFAULT NULL,
+  `active_customers` int DEFAULT NULL,
+  `inactive_customers` int DEFAULT NULL,
+  `total_transactions` int DEFAULT NULL,
+  `generated_by` int DEFAULT NULL,
+  `notes` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`overview_id`),
+  KEY `generated_by` (`generated_by`),
+  CONSTRAINT `customeroverview_ibfk_1` FOREIGN KEY (`generated_by`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.customerrecords definition
+
+CREATE TABLE `customerrecords` (
+  `record_id` int NOT NULL,
+  `access_date` date DEFAULT NULL,
+  `access_time` time DEFAULT NULL,
+  `action_type` varchar(50) DEFAULT NULL,
+  `notes` varchar(200) DEFAULT NULL,
+  `employee_id` int DEFAULT NULL,
+  `user_id` int DEFAULT NULL,
+  PRIMARY KEY (`record_id`),
+  KEY `employee_id` (`employee_id`),
+  KEY `user_id` (`user_id`),
+  CONSTRAINT `customerrecords_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `person` (`person_id`),
+  CONSTRAINT `customerrecords_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.employeeattendance definition
+
+CREATE TABLE `employeeattendance` (
+  `attendance_id` int NOT NULL,
+  `employee_id` int DEFAULT NULL,
+  `attendance_date` date DEFAULT NULL,
+  `check_in` time DEFAULT NULL,
+  `check_out` time DEFAULT NULL,
+  `work_hours` double DEFAULT NULL,
+  `attendance_status` varchar(20) DEFAULT NULL,
+  `notes` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`attendance_id`),
+  KEY `employee_id` (`employee_id`),
+  CONSTRAINT `employeeattendance_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `employee` (`employee_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- bank_db.employeeleaverequests definition
+
+CREATE TABLE `employeeleaverequests` (
+  `leave_id` int NOT NULL,
+  `employee_id` int DEFAULT NULL,
+  `leave_type` varchar(50) DEFAULT NULL,
+  `start_date` date DEFAULT NULL,
+  `end_date` date DEFAULT NULL,
+  `total_days` int DEFAULT NULL,
+  `reason` varchar(300) DEFAULT NULL,
+  `approval_status` varchar(20) DEFAULT NULL,
+  `approved_by` int DEFAULT NULL,
+  PRIMARY KEY (`leave_id`),
+  KEY `employee_id` (`employee_id`),
+  KEY `approved_by` (`approved_by`),
+  CONSTRAINT `employeeleaverequests_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `employee` (`employee_id`),
+  CONSTRAINT `employeeleaverequests_ibfk_2` FOREIGN KEY (`approved_by`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.employeetasks definition
+
+CREATE TABLE `employeetasks` (
+  `task_id` int NOT NULL,
+  `employee_id` int DEFAULT NULL,
+  `task_title` varchar(100) DEFAULT NULL,
+  `task_description` varchar(300) DEFAULT NULL,
+  `assigned_date` date DEFAULT NULL,
+  `due_date` date DEFAULT NULL,
+  `priority_level` varchar(20) DEFAULT NULL,
+  `task_status` varchar(20) DEFAULT NULL,
+  `assigned_by` int DEFAULT NULL,
+  PRIMARY KEY (`task_id`),
+  KEY `employee_id` (`employee_id`),
+  KEY `assigned_by` (`assigned_by`),
+  CONSTRAINT `employeetasks_ibfk_1` FOREIGN KEY (`employee_id`) REFERENCES `employee` (`employee_id`),
+  CONSTRAINT `employeetasks_ibfk_2` FOREIGN KEY (`assigned_by`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- bank_db.reports definition
+
+CREATE TABLE `reports` (
+  `report_id` int NOT NULL,
+  `report_type` varchar(50) DEFAULT NULL,
+  `generated_date` date DEFAULT NULL,
+  `generated_time` time DEFAULT NULL,
+  `generated_by` int DEFAULT NULL,
+  `report_data` text,
+  `description` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`report_id`),
+  KEY `generated_by` (`generated_by`),
+  CONSTRAINT `reports_ibfk_1` FOREIGN KEY (`generated_by`) REFERENCES `person` (`person_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+
+-- bank_db.securityalert definition
+
+CREATE TABLE `securityalert` (
+  `alert_id` int NOT NULL,
+  `alert_type` varchar(50) DEFAULT NULL,
+  `alert_date` date DEFAULT NULL,
+  `alert_time` time DEFAULT NULL,
+  `severity` varchar(20) DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `description` varchar(200) DEFAULT NULL,
+  `person_id` int DEFAULT NULL,
+  `account_id` int DEFAULT NULL,
+  PRIMARY KEY (`alert_id`),
+  KEY `person_id` (`person_id`),
+  KEY `account_id` (`account_id`),
+  CONSTRAINT `securityalert_ibfk_1` FOREIGN KEY (`person_id`) REFERENCES `person` (`person_id`),
+  CONSTRAINT `securityalert_ibfk_2` FOREIGN KEY (`account_id`) REFERENCES `account` (`account_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- bank_db.transactionmonitoring definition
+
+CREATE TABLE `transactionmonitoring` (
+  `monitoring_id` int NOT NULL,
+  `monitoring_date` date DEFAULT NULL,
+  `monitoring_time` time DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `flag_reason` varchar(100) DEFAULT NULL,
+  `action_taken` varchar(50) DEFAULT NULL,
+  `risk_level` varchar(20) DEFAULT NULL,
+  `monitored_by` int DEFAULT NULL,
+  `transaction_id` int DEFAULT NULL,
+  PRIMARY KEY (`monitoring_id`),
+  KEY `monitored_by` (`monitored_by`),
+  KEY `transaction_id` (`transaction_id`),
+  CONSTRAINT `transactionmonitoring_ibfk_1` FOREIGN KEY (`monitored_by`) REFERENCES `person` (`person_id`),
+  CONSTRAINT `transactionmonitoring_ibfk_2` FOREIGN KEY (`transaction_id`) REFERENCES `accounttransaction` (`transaction_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-    transaction_id INT PRIMARY KEY,
 
-    amount DECIMAL(10,2) NOT NULL,
-
-    transaction_type VARCHAR(20),
-
-    transaction_date DATE,
-    transaction_time TIME,
-
-    status VARCHAR(20),
-
-    account_id INT NOT NULL,
-
-    balance_after DECIMAL(10,2),
-
-    description VARCHAR(200),
-
-    reference_number VARCHAR(50) UNIQUE,
-
-    FOREIGN KEY (account_id)
-    REFERENCES Account(account_id)
-
-);
-
--- =========================================
--- SECURITY ALERT TABLE
--- =========================================
-CREATE TABLE SecurityAlert (
-
-    alert_id INT PRIMARY KEY,
-
-    alert_type VARCHAR(50),
-
-    alert_date DATE,
-    alert_time TIME,
-
-    severity VARCHAR(20),
-    status VARCHAR(20),
-
-    description VARCHAR(200),
-
-    person_id INT,
-    account_id INT,
-
-    FOREIGN KEY (person_id)
-    REFERENCES Person(person_id),
-
-    FOREIGN KEY (account_id)
-    REFERENCES Account(account_id)
-
-);
-
--- =========================================
--- REPORTS TABLE
--- =========================================
-CREATE TABLE Reports (
-
-    report_id INT PRIMARY KEY,
-
-    report_type VARCHAR(50),
-
-    generated_date DATE,
-    generated_time TIME,
-
-    generated_by INT,
-
-    report_data TEXT,
-
-    description VARCHAR(200),
-
-    FOREIGN KEY (generated_by)
-    REFERENCES Person(person_id)
-
-);
-
--- =========================================
--- TRANSACTION HISTORY TABLE
--- =========================================
-CREATE TABLE TransactionHistory (
-
-    history_id INT PRIMARY KEY,
-
-    generated_date DATE,
-
-    period VARCHAR(50),
-
-    total_transactions INT,
-
-    total_amount DECIMAL(12,2),
-
-    account_id INT,
-
-    FOREIGN KEY (account_id)
-    REFERENCES Account(account_id)
-
-);
-
--- =========================================
--- CUSTOMER RECORDS TABLE
--- =========================================
-CREATE TABLE CustomerRecords (
-
-    record_id INT PRIMARY KEY,
-
-    access_date DATE,
-    access_time TIME,
-
-    action_type VARCHAR(50),
-
-    notes VARCHAR(200),
-
-    employee_id INT,
-    user_id INT,
-
-    FOREIGN KEY (employee_id)
-    REFERENCES Person(person_id),
-
-    FOREIGN KEY (user_id)
-    REFERENCES User(user_id)
-
-);
-
--- =========================================
--- EMPLOYEE PROFILE TABLE
--- =========================================
-CREATE TABLE EmployeeProfile (
-
-    profile_id INT PRIMARY KEY,
-
-    employee_id INT,
-
-    phone VARCHAR(20),
-    address VARCHAR(100),
-
-    birth_date DATE,
-
-    gender VARCHAR(20),
-
-    emergency_contact VARCHAR(50),
-
-    profile_image VARCHAR(200),
-
-    status VARCHAR(20),
-
-    FOREIGN KEY (employee_id)
-    REFERENCES Employee(employee_id)
-
-);
-
--- =========================================
--- EMPLOYEE ATTENDANCE TABLE
--- =========================================
-CREATE TABLE EmployeeAttendance (
-
-    attendance_id INT PRIMARY KEY,
-
-    employee_id INT,
-
-    attendance_date DATE,
-
-    check_in TIME,
-    check_out TIME,
-
-    work_hours DOUBLE,
-
-    attendance_status VARCHAR(20),
-
-    notes VARCHAR(200),
-
-    FOREIGN KEY (employee_id)
-    REFERENCES Employee(employee_id)
-
-);
-
--- =========================================
--- EMPLOYEE TASKS TABLE
--- =========================================
-CREATE TABLE EmployeeTasks (
-
-    task_id INT PRIMARY KEY,
-
-    employee_id INT,
-
-    task_title VARCHAR(100),
-
-    task_description VARCHAR(300),
-
-    assigned_date DATE,
-    due_date DATE,
-
-    priority_level VARCHAR(20),
-
-    task_status VARCHAR(20),
-
-    assigned_by INT,
-
-    FOREIGN KEY (employee_id)
-    REFERENCES Employee(employee_id),
-
-    FOREIGN KEY (assigned_by)
-    REFERENCES Person(person_id)
-
-);
-
--- =========================================
--- EMPLOYEE LEAVE REQUESTS TABLE
--- =========================================
-CREATE TABLE EmployeeLeaveRequests (
-
-    leave_id INT PRIMARY KEY,
-
-    employee_id INT,
-
-    leave_type VARCHAR(50),
-
-    start_date DATE,
-    end_date DATE,
-
-    total_days INT,
-
-    reason VARCHAR(300),
-
-    approval_status VARCHAR(20),
-
-    approved_by INT,
-
-    FOREIGN KEY (employee_id)
-    REFERENCES Employee(employee_id),
-
-    FOREIGN KEY (approved_by)
-    REFERENCES Person(person_id)
-
-);
 
 
