@@ -1,55 +1,45 @@
-DELETE FROM TransactionMonitoring;
-DELETE FROM SecurityAlert;
-DELETE FROM Reports;
-DELETE FROM CustomerOverview;
-DELETE FROM EmployeeTasks;
-DELETE FROM EmployeeAttendance;
-DELETE FROM EmployeeLeaveRequests;
-DELETE FROM BranchEmployees;
-DELETE FROM PasswordReset;
-DELETE FROM TransactionHistory;
-DELETE FROM AccountTransaction;
-DELETE FROM Card;
-DELETE FROM Account;
-DELETE FROM CustomerRecords;
-DELETE FROM Manager;
-DELETE FROM Employee;
-DELETE FROM User;
-DELETE FROM Branch;
-DELETE FROM Person;
-
-
 USE bank_db;
 
--- =========================================
--- PERSON
--- =========================================
-INSERT INTO Person VALUES
-(1,'Amal','Ghanem','amal@gmail.com','amal123','1234','Nablus','Main Street','12'),
-(2,'Ahmad','Saleh','ahmad@gmail.com','ahmad22','1234','Ramallah','Al-Quds','5'),
-(3,'Lina','Khaled','lina@gmail.com','lina77','1234','Jenin','Freedom St','9'),
-(4,'Omar','Ali','omar@gmail.com','omar11','1234','Tulkarm','Palestine St','20'),
-(5,'Sara','Yousef','sara@gmail.com','sara88','1234','Hebron','Al Ain','14');
+SET FOREIGN_KEY_CHECKS = 0;
 
--- =========================================
--- USER
--- =========================================
-INSERT INTO User VALUES
-(101,'2026-01-10','active',5000,1),
-(102,'2026-02-15','active',3500,2);
+DELETE FROM transactionmonitoring;
 
--- =========================================
--- EMPLOYEE
--- =========================================
-INSERT INTO Employee VALUES
-(201,'2025-06-01','Morning','Cashier','Finance',3000,3),
-(202,'2025-07-10','Evening','Customer Service','Support',3200,4);
+DELETE FROM securityalert;
 
--- =========================================
--- MANAGER
--- =========================================
-INSERT INTO Manager VALUES
-(301,'2024-03-01','Senior',1500,'Full Access',5);
+DELETE FROM reports;
+
+DELETE FROM employeetasks;
+
+DELETE FROM employeeleaverequests;
+
+DELETE FROM employeeattendance;
+
+DELETE FROM customerrecords;
+
+DELETE FROM customeroverview;
+
+DELETE FROM transactionhistory;
+
+DELETE FROM accounttransaction;
+
+DELETE FROM passwordreset;
+
+DELETE FROM card;
+
+DELETE FROM account;
+
+DELETE FROM manager;
+
+DELETE FROM employee;
+
+DELETE FROM user;
+
+DELETE FROM branch;
+
+DELETE FROM person;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
 
 -- =========================================
 -- BRANCH
@@ -88,88 +78,141 @@ VALUES
 (10,'Tubas','Hospital Street',16,'0599000010','08:00:00','04:00:00');
 
 
+
+-- =========================================
+-- PERSON
+-- =========================================
+
+INSERT INTO person VALUES
+(1,'Ahmad','Nasser','ahmad@gmail.com','ahmad1','1234','Nablus','Main St','12','customer'),
+(2,'Sara','Khaled','sara@gmail.com','sara2','1234','Ramallah','AlQuds','15','customer'),
+(3,'Omar','Ali','omar@gmail.com','omar3','1234','Jenin','Freedom','8','employee'),
+(4,'Lina','Yousef','lina@gmail.com','lina4','1234','Hebron','Palestine','20','employee'),
+(5,'Majed','Hassan','majed@gmail.com','majed5','1234','Bethlehem','Market','30','manager');
+
+-- =========================================
+-- USER
+-- =========================================
+
+INSERT INTO user VALUES
+(101,'2026-01-10','active',5000.00,1),
+(102,'2026-02-15','active',7200.00,2);
+
+-- =========================================
+-- EMPLOYEE
+-- =========================================
+
+INSERT INTO employee VALUES
+(201,'2025-03-01','Morning','Customer Service','Support',3500.00,3),
+(202,'2025-04-01','Evening','Cashier','Finance',4000.00,4);
+
+-- =========================================
+-- MANAGER
+-- =========================================
+
+INSERT INTO manager VALUES
+(301,'2024-01-01','Senior',1500.00,'FULL_ACCESS',5);
+
+
 -- =========================================
 -- ACCOUNT
 -- =========================================
-INSERT INTO Account VALUES
-(1001,'ACC1001',5000,'Saving','2026-01-15','active','USD','PS123456789',101),
-(1002,'ACC1002',3500,'Current','2026-02-20','active','JOD','PS987654321',102);
+
+INSERT INTO account VALUES
+(1001,'ACC1001',5000.00,'Saving','2026-01-10','active','USD','IBAN1001',101),
+(1002,'ACC1002',7200.00,'Current','2026-02-15','active','USD','IBAN1002',102);
 
 -- =========================================
 -- CARD
 -- =========================================
-INSERT INTO Card VALUES
-(1,'4111111111111111','Visa','2026-01-20','2029-01-20','123','active',2000,'Amal Card',1001),
-(2,'4222222222222222','MasterCard','2026-02-25','2029-02-25','456','active',1500,'Ahmad Card',1002);
+
+INSERT INTO card VALUES
+(1,'4111111111111111','Debit','2026-01-10','2030-01-10','123','active',3000.00,'Ahmad Card',1001),
+(2,'4222222222222222','Visa','2026-02-15','2030-02-15','456','active',5000.00,'Sara Card',1002);
 
 -- =========================================
 -- PASSWORD RESET
 -- =========================================
-INSERT INTO PasswordReset VALUES
-(1,'2026-05-01','10:00:00','4455','10:15:00','pending','email',1),
-(2,'2026-05-02','11:00:00','7788','11:15:00','completed','sms',2);
+
+INSERT INTO passwordreset VALUES
+(1,'2026-05-01','10:00:00','ABC123','10:15:00','completed','email',1),
+(2,'2026-05-02','11:00:00','XYZ789','11:15:00','pending','sms',2);
 
 -- =========================================
 -- ACCOUNT TRANSACTION
 -- =========================================
-INSERT INTO AccountTransaction VALUES
-(1,200,'Deposit','2026-05-01','09:00:00','completed',1001,5200,'Cash Deposit','REF1001'),
-(2,100,'Withdraw','2026-05-02','12:00:00','completed',1002,3400,'ATM Withdraw','REF1002');
 
--- =========================================
--- SECURITY ALERT
--- =========================================
-INSERT INTO SecurityAlert VALUES
-(1,'Login Attempt','2026-05-03','08:30:00','High','Open','Suspicious login detected',1,1001),
-(2,'Card Blocked','2026-05-04','02:00:00','Medium','Closed','Multiple failed PIN attempts',2,1002);
-
--- =========================================
--- REPORTS
--- =========================================
-INSERT INTO Reports VALUES
-(1,'Monthly Report','2026-05-05','01:00:00',5,'Report Data Example','Monthly financial report'),
-(2,'Security Report','2026-05-06','02:30:00',5,'Security Data','Security activities report');
+INSERT INTO accounttransaction VALUES
+(1,500.00,'deposit','2026-05-01','09:00:00','completed',1001,5500.00,'Cash Deposit','REF1001'),
+(2,200.00,'withdraw','2026-05-02','12:00:00','completed',1002,7000.00,'ATM Withdraw','REF1002');
 
 -- =========================================
 -- TRANSACTION HISTORY
 -- =========================================
-INSERT INTO TransactionHistory VALUES
-(1,'2026-05-01','Monthly',25,5000,1001),
-(2,'2026-05-01','Weekly',10,1200,1002);
+
+INSERT INTO transactionhistory VALUES
+(1,'2026-05-10','Monthly',10,5000.00,1001),
+(2,'2026-05-10','Monthly',7,3000.00,1002);
+
+-- =========================================
+-- CUSTOMER OVERVIEW
+-- =========================================
+
+INSERT INTO customeroverview VALUES
+(1,'2026-05-15','10:00:00',200,180,20,500,5,'Monthly overview report');
 
 -- =========================================
 -- CUSTOMER RECORDS
 -- =========================================
-INSERT INTO CustomerRecords VALUES
-(1,'2026-05-07','10:00:00','Update Account','Updated customer address',3,101),
-(2,'2026-05-07','11:00:00','View Account','Viewed transaction history',4,102);
 
--- =========================================
--- EMPLOYEE PROFILE
--- =========================================
-INSERT INTO EmployeeProfile VALUES
-(1,201,'0599333444','Nablus','1998-04-10','Female','0599001122','img1.png','Active'),
-(2,202,'0599555666','Tulkarm','1995-09-15','Male','0599887766','img2.png','Active');
+INSERT INTO customerrecords VALUES
+(1,'2026-05-12','09:30:00','VIEW_ACCOUNT','Checked customer account',3,101),
+(2,'2026-05-13','10:15:00','UPDATE_INFO','Updated phone number',4,102);
 
 -- =========================================
 -- EMPLOYEE ATTENDANCE
 -- =========================================
-INSERT INTO EmployeeAttendance VALUES
-(1,201,'2026-05-10','08:00:00','04:00:00',8,'Present','On time'),
-(2,202,'2026-05-10','09:00:00','05:00:00',8,'Present','Normal shift');
 
--- =========================================
--- EMPLOYEE TASKS
--- =========================================
-INSERT INTO EmployeeTasks VALUES
-(1,201,'Open Accounts','Assist customers in opening accounts','2026-05-01','2026-05-05','High','Completed',5),
-(2,202,'Customer Calls','Answer support calls','2026-05-02','2026-05-06','Medium','Pending',5);
+INSERT INTO employeeattendance VALUES
+(1,201,'2026-05-10','08:00:00','04:00:00',8,'Present','On time'),
+(2,202,'2026-05-10','09:00:00','05:00:00',8,'Present','Completed shift');
 
 -- =========================================
 -- EMPLOYEE LEAVE REQUESTS
 -- =========================================
-INSERT INTO EmployeeLeaveRequests VALUES
-(1,201,'Vacation','2026-06-01','2026-06-05',5,'Family trip','Approved',5),
-(2,202,'Sick Leave','2026-06-10','2026-06-12',3,'Medical condition','Pending',5);-- =========================================
--- BRANCH
+
+INSERT INTO employeeleaverequests VALUES
+(1,201,'Annual','2026-06-01','2026-06-05',5,'Family vacation','Approved',5),
+(2,202,'Sick','2026-06-10','2026-06-12',3,'Medical condition','Pending',5);
+
 -- =========================================
+-- EMPLOYEE TASKS
+-- =========================================
+
+INSERT INTO employeetasks VALUES
+(1,201,'Open Accounts','Handle new account requests','2026-05-01','2026-05-05','High','Completed',5),
+(2,202,'Cash Review','Review cash operations','2026-05-03','2026-05-06','Medium','Pending',5);
+
+-- =========================================
+-- REPORTS
+-- =========================================
+
+INSERT INTO reports VALUES
+(1,'Financial','2026-05-15','01:00:00',5,'Total revenue increased by 12%','Monthly financial report'),
+(2,'Security','2026-05-16','02:00:00',5,'No major threats detected','Security report');
+
+-- =========================================
+-- SECURITY ALERT
+-- =========================================
+
+INSERT INTO securityalert VALUES
+(1,'Login Attempt','2026-05-17','11:00:00','High','Open','Multiple failed logins',1,1001),
+(2,'Large Transaction','2026-05-17','01:00:00','Medium','Resolved','Large withdrawal detected',2,1002);
+
+-- =========================================
+-- TRANSACTION MONITORING
+-- =========================================
+
+INSERT INTO transactionmonitoring VALUES
+(1,'2026-05-18','10:00:00','Flagged','Large amount','Investigating','High',5,1),
+(2,'2026-05-18','11:00:00','Safe','Normal activity','None','Low',5,2);
